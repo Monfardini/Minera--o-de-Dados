@@ -1,0 +1,30 @@
+Observações importantes sobre o código
+
+Download dos dados: faça o download no Portal (área “Viagens realizadas a serviço”) — os arquivos gerados são Pagamento, Passagem, Trecho e Viagem. Você pode trabalhar com o arquivo Viagem ou combinar os arquivos conforme interesse (ex.: agregar valores por viagem). 
+Portal da Transparência
+
+Nomes de colunas: o Portal usa diversos nomes; 
+por isso no exemplo eu busco automaticamente colunas de valor e crio seleção automática de features (por robustez). 
+Ajuste cat_cols/num_cols manualmente se quiser controle total.
+
+Limiar de alta despesa: R$ 5.000 é um exemplo. Você pode escolher percentis (ex.: top 5% de valor) 
+em vez de um valor absoluto.
+
+Pruning: o parâmetro ccp_alpha implementa cost-complexity pruning em scikit-learn;
+ajustar este parâmetro reduz overfitting
+
+------------------------------------------------------------------------------------------------------------------
+Interpretação dos resultados (o que procurar no seu caso)
+
+Regras mais frequentes / caminhos da árvore: verifique os ramos que levam a alta_despesa=1. 
+Ex.: tipo_passagem == 'Internacional' → duração >= 7 → alta_despesa. Esses caminhos ajudam a entender onde estão as 
+maiores despesas (e se são justificadas).
+
+Top features: features com maior importância indicam fatores que mais explicam alta despesa 
+(órgão, tipo de viagem, destino, finalidade).
+
+Outliers / irregularidades: viagens com alto gasto mas que fogem do padrão (ex.: curta duração + alto valor) 
+merecem auditoria. Use regras extraídas da árvore para levantar casos suspeitos.
+
+Validação: sempre validar com dados de meses diferentes (ou validação temporal)
+ — viagens podem ter padrões sazonais.
